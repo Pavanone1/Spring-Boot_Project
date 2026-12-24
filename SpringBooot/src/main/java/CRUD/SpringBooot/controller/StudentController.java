@@ -77,7 +77,17 @@ public class StudentController {
         if (!isDeleted) {
             return ResponseEntity.notFound().build();
         }
-
         return ResponseEntity.ok("Student deleted successfully");
     }
+
+    @PatchMapping("/delete-soft/{id}")
+    public ResponseEntity<String> deletedStudentSoft(@PathVariable long id) {
+        Boolean isDeleted = studentService.deletedStudentSoft(id);
+
+        if (!isDeleted) {
+            return ResponseEntity.notFound().build();
+        }
+        return ResponseEntity.ok("StudentSoft deleted successfully");
+    }
+
 }
